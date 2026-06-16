@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donation Records</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🩸 BloodBridge</h2>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/create-request">Create Request</a>
+        <a href="/view-requests">View Requests</a>
+        <a href="/donations">Donations</a>
+        <a href="/view-donations">Donation Records</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/logout">Logout</a>
+
+    </div>
+
+    <!-- Content -->
+
+    <div class="content">
+
+        <div class="header">
+            <h1>Donation Records</h1>
+        </div>
+
+        <div class="table-card">
+
+            <table>
+
+                <tr>
+                    <th>Donation ID</th>
+                    <th>Donor ID</th>
+                    <th>Request ID</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for donation in donations %}
+
+                <tr>
+                    <td>{{ donation.donation_id }}</td>
+                    <td>{{ donation.donor_id }}</td>
+                    <td>{{ donation.request_id }}</td>
+                    <td>{{ donation.donation_date }}</td>
+                    <td>{{ donation.status }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

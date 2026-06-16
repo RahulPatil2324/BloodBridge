@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BloodBridge Login</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h1>🩸 BloodBridge</h1>
+
+        <p class="subtitle">
+            Connecting Donors, Hospitals & Blood Banks
+        </p>
+
+        <form action="/login" method="POST">
+
+            <input
+            type="email"
+            name="email"
+            placeholder="Enter Email"
+            required>
+
+            <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            required>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <p class="register-link">
+            New User?
+            <a href="/register">Register Here</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

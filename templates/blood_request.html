@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Blood Request</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🩸 BloodBridge</h2>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/create-request">Create Request</a>
+        <a href="/view-requests">View Requests</a>
+        <a href="/donations">Donations</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/logout">Logout</a>
+
+    </div>
+
+    <!-- Content -->
+
+    <div class="content">
+
+        <div class="header">
+            <h1>Create Blood Request</h1>
+        </div>
+
+        <!-- Success Popup -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="success-popup">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="form-card">
+
+            <form action="/create-request" method="POST">
+
+                <label>Hospital ID</label>
+                <input
+                    type="number"
+                    name="hospital_id"
+                    placeholder="Enter Hospital ID"
+                    required
+                >
+
+                <label>Blood Group</label>
+
+                <select name="blood_group" required>
+                    <option value="">Select Blood Group</option>
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                </select>
+
+                <label>Units Required</label>
+
+                <input
+                    type="number"
+                    name="units_required"
+                    placeholder="Enter Units"
+                    required
+                >
+
+                <label>Priority</label>
+
+                <select name="priority">
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                </select>
+
+                <button type="submit">
+                    Submit Request
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

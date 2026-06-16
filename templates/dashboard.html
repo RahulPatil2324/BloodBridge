@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BloodBridge Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="sidebar">
+
+        <h2>🩸 BloodBridge</h2>
+
+        <a href="/dashboard">Dashboard</a>
+<a href="/register">Register User</a>
+<a href="/create-request">Create Request</a>
+<a href="/view-requests">View Requests</a>
+<a href="/donations">Donate Blood</a>
+<a href="/view-donations">Donation Records</a>
+<a href="/inventory">Blood Inventory</a>
+<a href="/logout">Logout</a>
+
+    </div>
+
+    <div class="content">
+
+        <div class="header">
+
+            <h1>Dashboard</h1>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>{{ total_users }}</h2>
+                <p>Total Users</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ total_requests }}</h2>
+                <p>Blood Requests</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ total_donations }}</h2>
+                <p>Donations</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ inventory }}</h2>
+                <p>Available Units</p>
+            </div>
+
+        </div>
+
+        <div class="table-section">
+
+            <h2>Recent Blood Requests</h2>
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Blood Group</th>
+                    <th>Units</th>
+                    <th>Priority</th>
+                </tr>
+
+                {% for req in recent_requests %}
+
+                <tr>
+                    <td>{{ req.request_id }}</td>
+                    <td>{{ req.blood_group }}</td>
+                    <td>{{ req.units_required }}</td>
+                    <td>{{ req.priority }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        <div class="bloodbridge-footer-wrapper">
+            
+            <div class="premium-donation-banner">
+                <div class="banner-content-left">
+                    <div class="heart-illustration-box">
+                        <span class="animated-heart">❤️</span>
+                        <span class="pulse-ring"></span>
+                    </div>
+                    <div class="banner-text-details">
+                        <h3>Your small act can create a big impact.</h3>
+                        <p>Donate blood and be someone's reason to live.</p>
+                    </div>
+                </div>
+                
+                <div class="banner-content-right">
+                    <a href="/donations" class="premium-donate-btn">
+                        <span class="btn-heart">❤️</span> Donate Now
+                    </a>
+                </div>
+            </div>
+
+            <footer class="minimal-dashboard-footer">
+                BloodBridge © 2026
+            </footer>
+            
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

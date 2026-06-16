@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Inventory</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>🩸 BloodBridge</h2>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/create-request">Create Request</a>
+        <a href="/view-requests">View Requests</a>
+        <a href="/donations">Donations</a>
+        <a href="/view-donations">Donation Records</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/logout">Logout</a>
+
+    </div>
+
+    <!-- Content -->
+
+    <div class="content">
+
+        <div class="header">
+            <h1>Blood Inventory</h1>
+        </div>
+
+        <div class="table-card">
+
+            <table>
+
+                <tr>
+                    <th>Blood Group</th>
+                    <th>Units Available</th>
+                </tr>
+
+                {% for item in inventory %}
+                <tr>
+                    <td>{{ item.blood_group }}</td>
+                    <td>{{ item.units_available }}</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donate Blood</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>🩸 BloodBridge</h2>
+
+        <a href="/dashboard">Dashboard</a>
+        <a href="/create-request">Create Request</a>
+        <a href="/view-requests">View Requests</a>
+        <a href="/donations">Donate Blood</a>
+        <a href="/view-donations">Donation Records</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/logout">Logout</a>
+
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+        <div class="header">
+            <h1>Donate Blood</h1>
+        </div>
+
+        <!-- Flash Popup Message -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="success-popup" id="popup">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="form-card">
+
+            <form method="POST">
+
+                <label>Donor ID</label>
+
+                <input
+                    type="number"
+                    name="donor_id"
+                    placeholder="Enter Donor ID"
+                    required
+                >
+
+                <label>Request ID</label>
+
+                <input
+                    type="number"
+                    name="request_id"
+                    placeholder="Enter Request ID"
+                    required
+                >
+
+                <button type="submit">
+                    Donate Blood
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+setTimeout(function(){
+
+    let popup = document.getElementById("popup");
+
+    if(popup){
+        popup.style.display = "none";
+    }
+
+},3000);
+
+</script>
+
+</body>
+</html>
